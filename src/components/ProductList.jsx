@@ -12,18 +12,26 @@ const ProductList = () => ({ category, addToCart }) => {
     <div>
       <h2>Available Products</h2>
 
-      {/* TODO: Filter sample data using selected category */}
-      {sampleProducts
-  .filter(product =>
-    category === 'all' || product.category === category
-  )
-  .map(product => (
-    <ProductCard
-      key={product.id}
-      product={product}
-      addToCart={addToCart}
-    />
-  ))}
+      /* TODO: Filter sample data using selected category */
+     {sampleProducts.filter(product =>
+  category.toLowerCase() === 'all' ||
+  product.category === category
+).length === 0 ? (
+  <p>No products available</p>
+) : (
+  sampleProducts
+    .filter(product =>
+      category.toLowerCase() === 'all' ||
+      product.category === category
+    )
+    .map(product => (
+      <ProductCard
+        key={product.id}
+        product={product}
+        addToCart={addToCart}
+      />
+    ))
+)}
     </div>
   )
 }

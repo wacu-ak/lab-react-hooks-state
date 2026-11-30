@@ -12,7 +12,7 @@ const App = () => {
   const [cart, setCart] = useState([]);
 
   const addToCart = (product) => {
-  setCart ((previousCart) => [...previousCart, product]);
+  setCart ((previousCart) => [...cart, product]);
 }
   // TODO: Implement state for category filtering
   const [category, setCategory] = useState('All')
